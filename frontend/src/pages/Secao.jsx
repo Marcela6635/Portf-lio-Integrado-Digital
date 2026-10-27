@@ -7,9 +7,15 @@ import {
   FlaskConical,
   Earth,
   Calculator,
-  Code,
-  Laptop,
-  FolderOpen
+  FolderOpen,
+  Database,
+  ClipboardCheck,
+  Code2,
+  Monitor,
+  Network,
+  Server,
+  Braces,
+  Users
 } from "lucide-react";
 
 function Secao({ origem }) {
@@ -60,8 +66,23 @@ function Secao({ origem }) {
     if (texto.includes("natureza")) return <FlaskConical />;
     if (texto.includes("humanas")) return <Earth />;
     if (texto.includes("matemática")) return <Calculator />;
-    if (texto.includes("front")) return <Laptop />;
-    if (texto.includes("programação")) return <Code />;
+    if (texto.includes("banco de dados")) return <Database />;
+    if (texto.includes("testes")) return <ClipboardCheck />;
+    if (texto.includes("codificação")) return <Code2 />;
+    if (texto.includes("front-end")) return <Monitor />;
+    if (texto.includes("interação com api")) return <Network />;
+    if (texto.includes("desenvolvimento de api")) return <Server />;
+    if (texto.includes("back-end")) return <Braces />;
+
+    return <FolderOpen />;
+  }
+
+    // ÍCONES DAS SEÇÕES
+  function escolherIconeSecao(nome) {
+    const texto = nome.toLowerCase();
+
+    if (texto.includes("fundamentos")) return <BookOpen />;
+    if (texto.includes("participação")) return <Users />;
 
     return <FolderOpen />;
   }
@@ -96,7 +117,7 @@ function Secao({ origem }) {
                   key={secao.id}
                 >
                   <div className="area-icone">
-                    <FolderOpen size={36} strokeWidth={1.5} />
+                    {escolherIconeSecao(secao.nome)}
                   </div>
 
                   <h3>{secao.nome}</h3>

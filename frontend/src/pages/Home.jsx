@@ -17,12 +17,10 @@ function Home() {
           </h1>
 
           <p>
-            Sou estudante do 3º ano do Ensino Médio e do curso
-            Técnico em Informática, integrando minha formação
-            acadêmica e técnica do Sesi e do Senai.
-            Neste espaço, compartilho minha trajetória,
-            os projetos que desenvolvi, as experiências que vivi
-            e os conhecimentos que adquiri ao longo dessa jornada.
+            Sou estudante do 3º ano do Ensino Médio e do curso Técnico em Informática. Esse site é totalmente dedicadoaos trabalhos, projetos e aprendizados que fizeram parte
+            da minha formação no Sesi e no Senai.
+            Aqui, você pode explorar minha trajetória acadêmica, conhecer minhas experiências
+            e acompanhar meu desenvolvimento ao longo do ano.
           </p>
 
           <a href="#meu-portfolio" className="botao-apresentacao">

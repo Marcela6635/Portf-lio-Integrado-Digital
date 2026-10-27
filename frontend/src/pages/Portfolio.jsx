@@ -40,12 +40,19 @@ function Portfolio() {
       <div className="portfolio-container">
         <BotaoVoltar destino="/" />
         
-          <h1>Meu Portfólio</h1>
-          <p>
-            Conheça alguns dos projetos e trabalhos que
-            marcaram minha trajetória acadêmica e meu
-            desenvolvimento na área de tecnologia.
-          </p>
+          <section className="portfolio-apresentacao">
+            <span className="portfolio-subtitulo">
+              MINHA TRAJETÓRIA
+            </span>
+
+            <h1>Meu Portfólio</h1>
+
+            <p>
+              Conheça alguns dos projetos e trabalhos que
+              marcaram minha trajetória acadêmica e meu
+              desenvolvimento na área de tecnologia.
+            </p>
+          </section>
         
 
         <h2>Projetos em destaque</h2>
@@ -70,7 +77,10 @@ function Portfolio() {
 
                 <p>{projeto.conteudo}</p>
 
-                <Link to={`/registro/${projeto.id}`}>
+                <Link 
+                to={`/registro/${projeto.id}`}
+                state={{origem: "/portfolio"}}
+                >
                   Ver projeto →
                 </Link>
               </div>
@@ -82,8 +92,8 @@ function Portfolio() {
           <h2>Explore minha trajetória</h2>
 
           <div className="portfolio-links">
-            <Link to="/sesi">Explorar SESI →</Link>
-            <Link to="/senai">Explorar SENAI →</Link>
+            <Link to="/sesi">Explorar Sesi →</Link>
+            <Link to="/senai">Explorar Senai →</Link>
           </div>
         </section>
       </div>

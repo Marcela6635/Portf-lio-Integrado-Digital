@@ -48,7 +48,8 @@ const Navbar = () => {
                     title={logado ? "Painel Administrativo" : "Entrar"}
                     aria-label={logado ? "Painel Administrativo" : "Entrar"}
                     >
-
+                    
+                    <span className="circulo-usuario">
                     <svg
                         width="24"
                         height="24"
@@ -62,6 +63,11 @@ const Navbar = () => {
                         <circle cx="12" cy="8" r="4" />
                         <path d="M4 21a8 8 0 0 1 16 0" />
                     </svg>
+                </span>
+
+                <span className="texto-usuario">
+                    {logado ? "Painel" : "Entrar"}
+                </span>
                 </Link>
             </div>
       </div>

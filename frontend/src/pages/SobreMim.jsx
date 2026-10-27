@@ -23,9 +23,9 @@ function SobreMim() {
             <h1>Quem sou eu?</h1>
 
             <p className="sobre-descricao">
-              Sou estudante do 3º ano do Ensino Médio e do
-              curso Técnico em Informática, integrando minha
-              formação acadêmica e técnica.
+              Ao longo da minha trajetória escolar, venho adquirindo novos conhecimentos, 
+              desenvolvendo habilidades e explorando diferentes áreas por meio de atividades
+              e projetos.
             </p>
 
             <section className="sobre-identificacao">

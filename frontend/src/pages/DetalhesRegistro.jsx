@@ -1,9 +1,10 @@
 import BotaoVoltar from "../components/BotaoVoltar";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 
 function DetalhesRegistro() {
   const { id } = useParams();
+  const location = useLocation();
 
   const [registro, setRegistro] = useState(null);
   const [carregando, setCarregando] = useState(true);
@@ -43,33 +44,53 @@ function DetalhesRegistro() {
   const materiais = registro.materiais || [];
 
   return (
-    <main className="portfolio">
-      <div className="page-back-row"><BotaoVoltar destino={registro?.secao_id ? `/registros/${registro.secao_id}` : "/"} /></div>
-      <h1>{registro.titulo}</h1>
-      <p>{registro.conteudo}</p>
+    <main className="pagina-detalhes">
+      <div className="detalhes-container">
+       <section className="detalhes-cabecalho">
+          <div className="page-back-row">
+            <BotaoVoltar
+              destino={
+                location.state?.origem ||
+                (registro?.secao_id
+                  ? `/registros/${registro.secao_id}`
+                  : "/portfolio")
+              }
+            />
+          </div>
 
-      <h2>Materiais anexados</h2>
+          <span className="detalhes-etiqueta">
+            REGISTRO ACADÊMICO
+          </span>
 
-      {materiais.length === 0 ? (
-        <p>Nenhum material anexado.</p>
-      ) : (
-        materiais.map((material) => (
-            <div className="cartao" key={material.id}>
-                {material.tipo === "imagem" ? (
-                    <img src={material.url} alt="Material do registro" className="imagem-material"/>
-                ) : material.tipo === "video" ? (
-                    <video controls className="video-material">
-                        <source src={material.url} />
-                        Seu navegador não suporta vídeos.
-                    </video>
-                ) : (
-                    <a href={material.url} target="_blank" rel="noreferrer">
-                        Abrir material
-                    </a>
-                )}
-            </div>
-        ))
-      )}
+          <h1>{registro.titulo}</h1>
+          <p>{registro.conteudo}</p>
+        </section>
+
+        <h2 className="detalhes-materiais-titulo">
+          Materiais anexados
+        </h2>
+
+        {materiais.length === 0 ? (
+          <p>Nenhum material anexado.</p>
+        ) : (
+          materiais.map((material) => (
+              <div className="cartao" key={material.id}>
+                  {material.tipo === "imagem" ? (
+                      <img src={material.url} alt="Material do registro" className="imagem-material"/>
+                  ) : material.tipo === "video" ? (
+                      <video controls className="video-material">
+                          <source src={material.url} />
+                          Seu navegador não suporta vídeos.
+                      </video>
+                  ) : (
+                      <a href={material.url} target="_blank" rel="noreferrer">
+                          Abrir material
+                      </a>
+                  )}
+              </div>
+          ))
+        )}
+      </div>
     </main>
   );
 }
