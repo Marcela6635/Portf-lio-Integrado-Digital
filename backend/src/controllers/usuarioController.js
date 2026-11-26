@@ -11,7 +11,13 @@ export const cadastrarUsuario = async (req, res) => {
         mensagem: "Preencha os campos e use uma senha de pelo menos 12 caracteres"
       });
     }
-
+    
+    if (!email.includes("@")) {
+      return res.status(400).json({
+        mensagem: "E-mail inválido"
+      });
+    }
+    
     const senhaHash = await bcrypt.hash(senha, 12);
 
     const usuario = await usuarioModel.create({

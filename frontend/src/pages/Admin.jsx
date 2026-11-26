@@ -8,7 +8,7 @@ function Admin() {
 
   if (!token) {
     return (
-      <main className="portfolio">
+      <main className="pagina-admin">
         <h2>Acesso restrito</h2>
         <p>Você precisa fazer login para acessar esta página.</p>
         <Link to="/login">Fazer login</Link>
@@ -25,12 +25,13 @@ function Admin() {
   return (
     <main className="portfolio">
         <div className="page-back-row"><BotaoVoltar destino="/" /></div>
-        <h1>Painel Administrativo — MARÉ</h1>
+          <div className="admin-cabecalho">
+            <h1>Painel Administrativo — MARÉ</h1>
+            <p>Gerencie os conteúdos do seu portfólio digital.</p>
+          </div>
 
-        <p>Gerencie os conteúdos do seu portfólio digital.</p>
-
-        <div className="opcoes">
-          <div className="cartao">
+        <div className="opcoes admin-opcoes">
+          <div className="cartao admin-cartao">
               <h3>Seções</h3>
               <p>Gerenciar seções do SESI e SENAI.</p>
 
@@ -78,8 +79,8 @@ function Admin() {
           </div>
         </div>
 
-        <button className="botao" onClick={sair}>
-          Sair
+        <button className="botao admin-botao-sair" onClick={sair}>
+            Sair
         </button>
       </main>
   );

@@ -5,7 +5,7 @@
 body {
   margin: 0;
   font-family: 'Montserrat', sans-serif;
-  background-color: #FEF3F5;
+  background-color: #ffced7;
   color: #222;
 }
 
@@ -59,14 +59,14 @@ h1, h2, h3 {
   background: #FDD5E2;
 }
 
-.header-logo h2 {
+.header-logo h2 , span{
   color: #2C4D8A;
   margin: 0;
 }
 
 .header-logo span{
-  font-size: 11px;
-  color: #6B7280;
+  font-size: 12px;
+  color: #2C4D8A;
 }
 
 .header-links nav{
@@ -1553,3 +1553,4 @@ h1, h2, h3 {
     font-size: 21px;
   }
 }
+

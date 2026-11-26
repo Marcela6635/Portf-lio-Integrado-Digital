@@ -1,4 +1,3 @@
-import "./models/index.js"
 import app from "./app.js";
 import "dotenv/config"
 import { conn } from "./config/conn.js";

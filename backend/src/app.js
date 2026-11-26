@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import path from "path";
+import "./models/index.js";
 
 import usuarioRoutes from "./routes/usuarioRoutes.js";
 import secaoRoutes from "./routes/secaoRoutes.js";

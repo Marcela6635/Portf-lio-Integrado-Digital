@@ -1,9 +1,30 @@
 import { materialModel } from "../models/materialModel.js";
 import { registroModel } from "../models/registroModel.js";
 
+
 export const cadastrarMaterial = async (req, res) => {
   try {
     const { tipo, url, registro_id } = req.body;
+
+    if (!tipo || !url || !registro_id) {
+      return res.status(400).json({
+        mensagem: "Preencha todos os campos obrigatórios"
+      });
+    }
+
+    if (!["imagem", "video", "link", "arquivo"].includes(tipo)) {
+      return res.status(400).json({
+        mensagem: "Tipo de material inválido"
+      });
+    }
+
+    const registro = await registroModel.findByPk(registro_id);
+
+    if (!registro) {
+      return res.status(404).json({
+        mensagem: "Registro não encontrado"
+      });
+    }
 
     const novoMaterial = await materialModel.create({
       tipo,
@@ -12,6 +33,7 @@ export const cadastrarMaterial = async (req, res) => {
     });
 
     res.status(201).json(novoMaterial);
+
   } catch (error) {
     res.status(500).json({
       mensagem: "Erro ao criar o material",
@@ -19,6 +41,7 @@ export const cadastrarMaterial = async (req, res) => {
     });
   }
 };
+
 
 export const listarMateriais = async (req, res) => {
   try {
@@ -55,7 +78,7 @@ export const buscarMaterialPorId = async (req, res) => {
 };
 
 export const atualizarMaterial = async (req, res) => {
-    try {
+  try {
     const { id } = req.params;
     const { tipo, url, registro_id } = req.body;
 
@@ -67,10 +90,40 @@ export const atualizarMaterial = async (req, res) => {
       });
     }
 
+    if (tipo !== undefined) {
+      if (!["imagem", "video", "link", "arquivo"].includes(tipo)) {
+        return res.status(400).json({
+          mensagem: "Tipo de material inválido"
+        });
+      }
+    }
+
+    if (url !== undefined && !url) {
+      return res.status(400).json({
+        mensagem: "URL não pode ser vazia"
+      });
+    }
+
+    if (registro_id !== undefined) {
+      if (!registro_id) {
+        return res.status(400).json({
+          mensagem: "Registro não pode ser vazio"
+        });
+      }
+
+      const registro = await registroModel.findByPk(registro_id);
+
+      if (!registro) {
+        return res.status(404).json({
+          mensagem: "Registro não encontrado"
+        });
+      }
+    }
+
     await material.update({
-     tipo,
-     url,
-     registro_id,
+      tipo,
+      url,
+      registro_id,
     });
 
     return res.status(200).json(material);

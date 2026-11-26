@@ -17,7 +17,7 @@ router.get("/verificar", autenticar, (req, res) => {
     autenticado: true
   });
 });
-router.get("/", listarUsuarios);
+router.get("/", autenticar, listarUsuarios);
 router.get("/:id", autenticar, buscarUsuarioPorId);
 
 export default router;
