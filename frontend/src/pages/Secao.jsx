@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BotaoVoltar from "../components/BotaoVoltar";
@@ -50,9 +49,13 @@ function Secao({ origem }) {
     buscarSecoes();
   }, [origem]);
 
-  const areas = [
-    ...new Set(secoes.map((secao) => secao.area_unidade))
-  ].filter(Boolean);
+  const areas = [];
+
+  secoes.forEach((secao) => {
+      if (!areas.includes(secao.area_unidade)) {
+          areas.push(secao.area_unidade);
+      }
+  });
 
   const secoesFiltradas = secoes.filter(
     (secao) => secao.area_unidade === area

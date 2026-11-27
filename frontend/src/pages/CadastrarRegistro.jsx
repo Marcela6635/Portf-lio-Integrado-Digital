@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import BotaoVoltar from "../components/BotaoVoltar";
 
 function CadastrarRegistro() {
@@ -37,8 +37,11 @@ function CadastrarRegistro() {
     (secao) => secao.id === secao_id
   );
 
-  const bimestral =
-    secaoSelecionada?.periodo?.toLowerCase() === "bimestral";
+  let bimestral = false;
+
+  if (secaoSelecionada) {
+      bimestral = secaoSelecionada.periodo === "bimestral";
+  }
 
   async function cadastrar(e) {
     e.preventDefault();
@@ -78,6 +81,7 @@ function CadastrarRegistro() {
       setConteudo("");
       setBimestre("");
       setSecaoId("");
+      setDestaque(false);
 
     } catch (erro) {
       setMensagem(erro.message);

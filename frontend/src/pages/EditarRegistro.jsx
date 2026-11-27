@@ -18,10 +18,13 @@ function EditarRegistro() {
   useEffect(() => {
     async function buscarDados() {
       try {
-        const [respostaRegistro, respostaSecoes] = await Promise.all([
-          fetch(`http://localhost:3333/registros/${id}`),
-          fetch("http://localhost:3333/secoes")
-        ]);
+        const respostaRegistro = await fetch(
+            `http://localhost:3333/registros/${id}`
+        );
+
+        const respostaSecoes = await fetch(
+            "http://localhost:3333/secoes"
+        );
 
         if (!respostaRegistro.ok || !respostaSecoes.ok) {
           throw new Error("Erro ao carregar os dados.");
@@ -50,8 +53,11 @@ function EditarRegistro() {
     (secao) => secao.id === secao_id
   );
 
-  const bimestral =
-    secaoSelecionada?.periodo?.toLowerCase() === "bimestral";
+  let bimestral = false;
+
+  if (secaoSelecionada) {
+      bimestral = secaoSelecionada.periodo === "bimestral";
+  }
 
   async function salvarAlteracoes(e) {
     e.preventDefault();

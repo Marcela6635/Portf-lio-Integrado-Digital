@@ -1,4 +1,3 @@
-
 import BotaoVoltar from "../components/BotaoVoltar";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
@@ -20,10 +19,13 @@ function Registros() {
       setBimestreAberto(null);
 
       try {
-        const [respostaSecao, respostaRegistros] = await Promise.all([
-          fetch(`http://localhost:3333/secoes/${id}`),
-          fetch(`http://localhost:3333/registros?secao_id=${id}`)
-        ]);
+        const respostaSecao = await fetch(
+            `http://localhost:3333/secoes/${id}`
+        );
+
+        const respostaRegistros = await fetch(
+            `http://localhost:3333/registros?secao_id=${id}`
+        );
 
         if (!respostaSecao.ok || !respostaRegistros.ok) {
           throw new Error("Erro ao buscar dados");
@@ -87,9 +89,9 @@ function Registros() {
     return <p>{erro}</p>;
   }
 
-  const bimestres = [1, 2, 3, 4];
-  const periodoBimestral =
-    secao?.periodo?.toLowerCase() === "bimestral";
+  const bimestres = ["1º", "2º", "3º", "4º"];
+
+  const periodoBimestral = secao.periodo === "bimestral";
 
   return (
     <main className="pagina-registros">
@@ -123,8 +125,7 @@ function Registros() {
           <div className="registros-bimestres">
             {bimestres.map((bimestre) => {
               const lista = registros.filter(
-                (registro) =>
-                  parseInt(registro.bimestre, 10) === bimestre
+                (registro) => registro.bimestre === bimestre
               );
 
               const aberto = bimestreAberto === bimestre;
@@ -144,7 +145,7 @@ function Registros() {
                   >
                     <div className="registro-bimestre-info">
                       <span className="registro-bimestre-nome">
-                        {bimestre}º Bimestre
+                        {bimestre} Bimestre
                       </span>
                     </div>
 

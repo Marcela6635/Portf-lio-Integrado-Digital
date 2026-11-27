@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import BotaoVoltar from "../components/BotaoVoltar";
 
 function EditarMaterial() {
@@ -18,11 +18,13 @@ function EditarMaterial() {
   useEffect(() => {
     async function buscarDados() {
       try {
-        const [respostaMaterial, respostaRegistros] =
-          await Promise.all([
-            fetch(`http://localhost:3333/materiais/${id}`),
-            fetch("http://localhost:3333/registros")
-          ]);
+        const respostaMaterial = await fetch(
+            `http://localhost:3333/materiais/${id}`
+        );
+
+        const respostaRegistros = await fetch(
+            "http://localhost:3333/registros"
+        );
 
         if (!respostaMaterial.ok || !respostaRegistros.ok) {
           throw new Error("Erro ao carregar os dados.");
@@ -45,20 +47,26 @@ function EditarMaterial() {
     buscarDados();
   }, [id]);
 
-  useEffect(() => {
-  if (!novaImagem) {
-    setPreview(null);
-    return;
+useEffect(() => {
+      return () => {
+          if (preview) {
+              URL.revokeObjectURL(preview);
+          }
+      };
+  }, [preview]);
+
+  function selecionarImagem(e) {
+      const imagem = e.target.files[0];
+
+      setNovaImagem(imagem || null);
+
+      if (imagem) {
+          setPreview(URL.createObjectURL(imagem));
+      } else {
+          setPreview(null);
+      }
   }
-
-  const urlTemporaria = URL.createObjectURL(novaImagem);
-  setPreview(urlTemporaria);
-
-  return () => {
-    URL.revokeObjectURL(urlTemporaria);
-  };
-}, [novaImagem]);
-
+    
   async function salvarAlteracoes(e) {
     e.preventDefault();
     setMensagem("");
@@ -168,7 +176,6 @@ function EditarMaterial() {
           <option value="arquivo">Arquivo</option>
         </select>
 
-        <label>URL do material</label>
             {tipo === "imagem" ? (
                 <>
                 <label>Imagem atual</label>
@@ -186,9 +193,7 @@ function EditarMaterial() {
                 <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
-                onChange={(e) =>
-                    setNovaImagem(e.target.files[0] || null)
-                }
+                onChange={selecionarImagem}
                 />
 
                 {preview && (

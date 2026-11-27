@@ -56,7 +56,9 @@ function GerenciarSecoes() {
             throw new Error("Erro ao excluir seção");
             }
 
-            setSecoes(secoes.filter((secao) => secao.id !== id));
+            setSecoes((anteriores) =>
+                anteriores.filter((secao) => secao.id !== id)
+            );
 
             alert("Seção excluída com sucesso!");
         } catch (erro) {

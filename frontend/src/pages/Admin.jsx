@@ -4,18 +4,6 @@ import BotaoVoltar from "../components/BotaoVoltar";
 function Admin() {
   const navigate = useNavigate();
 
-  const token = sessionStorage.getItem("token");
-
-  if (!token) {
-    return (
-      <main className="pagina-admin">
-        <h2>Acesso restrito</h2>
-        <p>Você precisa fazer login para acessar esta página.</p>
-        <Link to="/login">Fazer login</Link>
-      </main>
-    );
-  }
-
   function sair() {
     sessionStorage.removeItem("token");
     window.dispatchEvent(new Event("auth-change"));

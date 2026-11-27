@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { User } from "lucide-react";
 
-const Navbar = () => {
-    const [ logado, setLogado ] = useState(
-        Boolean(sessionStorage.getItem("token"))
+function Navbar() {
+    const [logado, setLogado] = useState(
+        sessionStorage.getItem("token") !== null
     );
 
     useEffect(() => {
-        function atualizarLogin(){
-            setLogado(Boolean(sessionStorage.getItem("token")));
+        function atualizarLogin() {
+            setLogado(sessionStorage.getItem("token") !== null);
         }
 
         window.addEventListener("auth-change", atualizarLogin);
@@ -19,60 +19,42 @@ const Navbar = () => {
         };
     }, []);
 
-  return (
-    <header className="header">
-        <div className="header-container">
-            <div className="header-logo">
-                <h2>MARÉ</h2>
-                <span>PORTFÓLIO INTEGRADO DIGITAL</span>
+    return (
+        <header className="header">
+            <div className="header-container">
+
+                <div className="header-logo">
+                    <h2>MARÉ</h2>
+                    <span>PORTFÓLIO INTEGRADO DIGITAL</span>
+                </div>
+
+                <nav className="header-links">
+                    <NavLink to="/" end>Início</NavLink>
+                    <NavLink to="/sobre-mim">Sobre Mim</NavLink>
+                    <NavLink to="/portfolio">Portfólio</NavLink>
+                </nav>
+
+                <div className="icone-login">
+                    {logado ? (
+                        <Link to="/admin" className="icone-usuario usuario-logado">
+                            <span className="circulo-usuario">
+                                <User size={24} />
+                            </span>
+                            <span className="texto-usuario">Painel</span>
+                        </Link>
+                    ) : (
+                        <Link to="/login" className="icone-usuario">
+                            <span className="circulo-usuario">
+                                <User size={24} />
+                            </span>
+                            <span className="texto-usuario">Entrar</span>
+                        </Link>
+                    )}
+                </div>
+
             </div>
-
-            <nav className="header-links">
-                <NavLink to="/" end className={({ isActive }) => isActive ? "link-ativo" : ""} >
-                Início
-                </NavLink>
-
-                <NavLink to="/sobre-mim" className={({ isActive }) => isActive ? "link-ativo" : ""}>
-                Sobre Mim
-                </NavLink>
-
-                <NavLink to="/portfolio" className={({ isActive }) => isActive ? "link-ativo" : ""}>
-                Portfólio
-                </NavLink>
-            </nav>
-
-            <div className="icone-login">
-                <Link
-                    to={logado ? "/admin" : "/login"}
-                    className={`icone-usuario ${logado ? "usuario-logado" : ""}`}
-                    title={logado ? "Painel Administrativo" : "Entrar"}
-                    aria-label={logado ? "Painel Administrativo" : "Entrar"}
-                    >
-                    
-                    <span className="circulo-usuario">
-                    <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    >
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21a8 8 0 0 1 16 0" />
-                    </svg>
-                </span>
-
-                <span className="texto-usuario">
-                    {logado ? "Painel" : "Entrar"}
-                </span>
-                </Link>
-            </div>
-      </div>
-    </header>
-  );
+        </header>
+    );
 }
 
 export default Navbar;

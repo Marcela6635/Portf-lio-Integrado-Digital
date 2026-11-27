@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BotaoVoltar from "../components/BotaoVoltar";
@@ -45,14 +44,15 @@ function CadastrarMaterial() {
   }, [preview]);
 
   function selecionarArquivo(e) {
-    const selecionado = e.target.files[0] || null;
+      const selecionado = e.target.files[0];
 
-    setArquivo(selecionado);
-    setPreview(
-      selecionado && tipo === "imagem"
-        ? URL.createObjectURL(selecionado)
-        : null
-    );
+      setArquivo(selecionado || null);
+
+      if (selecionado && tipo === "imagem") {
+          setPreview(URL.createObjectURL(selecionado));
+      } else {
+          setPreview(null);
+      }
   }
 
   function alterarTipo(novoTipo) {
@@ -84,49 +84,40 @@ function CadastrarMaterial() {
           throw new Error("Selecione um arquivo.");
         }
 
-        const configuracoes = {
-          imagem: {
-            rota: "/upload/imagem",
-            campo: "imagem",
-            limite: 5
-          },
-          arquivo: {
-            rota: "/upload/documento",
-            campo: "arquivo",
-            limite: 15
-          },
-          video: {
-            rota: "/upload/video",
-            campo: "arquivo",
-            limite: 50
-          }
-        };
+        let rota = "";
+        let campo = "arquivo";
+        let limite = 0;
 
-        const configuracao = configuracoes[tipo];
-
-        if (!configuracao) {
-          throw new Error("Tipo de material inválido.");
+        if (tipo === "imagem") {
+            rota = "/upload/imagem";
+            campo = "imagem";
+            limite = 5;
+        } else if (tipo === "arquivo") {
+            rota = "/upload/documento";
+            limite = 15;
+        } else if (tipo === "video") {
+            rota = "/upload/video";
+            limite = 50;
+        } else {
+            throw new Error("Tipo de material inválido.");
         }
 
-        if (arquivo.size > configuracao.limite * 1024 * 1024) {
-          throw new Error(
-            `O arquivo deve ter no máximo ${configuracao.limite} MB.`
-          );
+        if (arquivo.size > limite * 1024 * 1024) {
+            throw new Error(
+                `O arquivo deve ter no máximo ${limite} MB.`
+            );
         }
 
         const formData = new FormData();
-        formData.append(configuracao.campo, arquivo);
+        formData.append(campo, arquivo);
 
-        const respostaUpload = await fetch(
-          `${API}${configuracao.rota}`,
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`
-            },
-            body: formData
-          }
-        );
+        const respostaUpload = await fetch(`${API}${rota}`, {
+              method: "POST",
+              headers: {
+                  Authorization: `Bearer ${token}`
+              },
+              body: formData
+        });
 
         const dadosUpload = await respostaUpload.json();
 
@@ -174,20 +165,19 @@ function CadastrarMaterial() {
     }
   }
 
-  const configuracaoInput = {
-    imagem: {
-      label: "Selecionar imagem do computador",
-      accept: "image/jpeg,image/png,image/webp"
-    },
-    arquivo: {
-      label: "Selecionar PDF ou documento do computador",
-      accept: ".pdf,.doc,.docx"
-    },
-    video: {
-      label: "Selecionar vídeo do computador",
-      accept: ".mp4,video/mp4"
-    }
-  };
+  let textoArquivo = "";
+  let formatos = "";
+
+  if (tipo === "imagem") {
+      textoArquivo = "Selecionar imagem";
+      formatos = "image/jpeg,image/png,image/webp";
+  } else if (tipo === "arquivo") {
+      textoArquivo = "Selecionar documento";
+      formatos = ".pdf,.doc,.docx";
+  } else if (tipo === "video") {
+      textoArquivo = "Selecionar vídeo";
+      formatos = ".mp4,video/mp4";
+  }
 
   return (
     <main className="pagina-login">
@@ -225,14 +215,14 @@ function CadastrarMaterial() {
             <option value="arquivo">Arquivo</option>
           </select>
 
-          {configuracaoInput[tipo] && (
+          {formatos && (
             <>
-              <label>{configuracaoInput[tipo].label}</label>
+              <label>{textoArquivo}</label>
 
               <input
                 key={tipo}
                 type="file"
-                accept={configuracaoInput[tipo].accept}
+                accept={formatos}
                 onChange={selecionarArquivo}
                 required
               />

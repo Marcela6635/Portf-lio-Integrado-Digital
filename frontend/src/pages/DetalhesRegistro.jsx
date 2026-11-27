@@ -43,19 +43,22 @@ function DetalhesRegistro() {
 
   const materiais = registro.materiais || [];
 
+  let destino = "/portfolio";
+
+  if (registro.secao_id) {
+      destino = `/registros/${registro.secao_id}`;
+  }
+
+  if (location.state && location.state.origem) {
+      destino = location.state.origem;
+  }
+
   return (
     <main className="pagina-detalhes">
       <div className="detalhes-container">
        <section className="detalhes-cabecalho">
           <div className="page-back-row">
-            <BotaoVoltar
-              destino={
-                location.state?.origem ||
-                (registro?.secao_id
-                  ? `/registros/${registro.secao_id}`
-                  : "/portfolio")
-              }
-            />
+            <BotaoVoltar destino={destino} />
           </div>
 
           <span className="detalhes-etiqueta">

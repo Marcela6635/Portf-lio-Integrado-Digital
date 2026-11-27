@@ -17,7 +17,7 @@ function Home() {
           </h1>
 
           <p>
-            Sou estudante do 3º ano do Ensino Médio e do curso Técnico em Informática. Esse site é totalmente dedicadoaos trabalhos, projetos e aprendizados que fizeram parte
+            Sou estudante do 3º ano do Ensino Médio e do curso Técnico em Informática. Esse site é totalmente dedicado aos trabalhos, projetos e aprendizados que fizeram parte
             da minha formação no Sesi e no Senai.
             Aqui, você pode explorar minha trajetória acadêmica, conhecer minhas experiências
             e acompanhar meu desenvolvimento ao longo do ano.
