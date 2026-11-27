@@ -5,46 +5,37 @@
 body {
   margin: 0;
   font-family: 'Montserrat', sans-serif;
-  background-color: #ffced7;
+  background-color: #FEF3F5;
   color: #222;
 }
 
 h1, h2, h3 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(42px, 5vw, 64px);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 
+h1 { font-size: 36px; color: #2C4D8A; }
+h2 { font-size: 30px; }
+h3 { font-size: 25px; }
+
 .botao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 20px;
-  margin-top: 20px;
-  padding: 12px 20px;
-
-  background-color: #F96897;
-  color: #FFFFFF;
-
+  display: inline-block;
+  padding: 10px 15px;
+  margin: 10px 0;
+  background-color: #D6336C;
+  color: white;
   border: none;
   border-radius: 8px;
-
-  font-family: 'Montserrat', sans-serif;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
-
   text-decoration: none;
   cursor: pointer;
-
-  transition: 0.2s ease;
 }
 
 .botao:hover {
-  background-color: #E94C80;
-  color: #FFFFFF;
-  transform: translateY(-2px);
+  background-color: #B02555;
 }
 
 /* 02. HEADER */
@@ -59,9 +50,10 @@ h1, h2, h3 {
   background: #FDD5E2;
 }
 
-.header-logo h2 , span{
-  color: #2C4D8A;
+.header-logo h2 {
+  font-size: 42px;
   margin: 0;
+  color: #2C4D8A;
 }
 
 .header-logo span{
@@ -171,7 +163,6 @@ h1, h2, h3 {
   gap: 50px;
 }
 
-
 .apresentacao-texto {
   text-align: left;
 }
@@ -213,7 +204,7 @@ h1, h2, h3 {
   align-items: center;
   gap: 25px;
   padding: 11px 22px;
-  background-color: #F96897;
+  background-color: #D6336C;
   color: white;
   border-radius: 30px;
   text-decoration: none;
@@ -234,6 +225,7 @@ h1, h2, h3 {
 }
 
 .foto-moldura {
+  overflow: hidden;
   width: 280px;
   height: 280px;
   display: flex;
@@ -245,10 +237,6 @@ h1, h2, h3 {
   color: #D85B8B;
   font-family: 'Montserrat', sans-serif;
   font-size: 13px;
-}
-
-.foto-moldura {
-  overflow: hidden;
 }
 
 .foto-moldura img {
@@ -285,11 +273,16 @@ h1, h2, h3 {
 .portfolio {
   width: 95%;
   max-width: 1200px;
-  margin: 55px auto 40px;
-  padding: 20px 30px 25px;
-  background-color: #FAD5E2;
+  margin: 30px auto;
+  padding: 25px;
+  background-color: white;
+  border: 1px solid #FAD5E2;
   border-radius: 16px;
   text-align: center;
+}
+
+.portfolio > h1 {
+  margin: 15px 0 20px;
 }
 
 .portfolio > h2 {
@@ -319,8 +312,8 @@ h1, h2, h3 {
   flex: 1 1 320px;
   flex-direction: column;
   max-width: 500px;
-  min-height: 170px;
-  padding: 20px;
+  min-height: 150px;
+  padding: 18px;
 
   background: #2C4D8A;
   border-radius: 14px;
@@ -338,9 +331,15 @@ h1, h2, h3 {
 
 .portfolio .cartao h3 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
+  font-size: 25px;
   color: white;
   margin: 0 0 6px;
+}
+
+.portfolio .cartao a:not(.botao):not(.botao-excluir) {
+  color: white;
+  font-size: 14px;
+  text-decoration: underline;
 }
 
 .portfolio .cartao p {
@@ -386,17 +385,10 @@ h1, h2, h3 {
 /* 06. LOGIN */
 
 .pagina-login {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 75vh;
-  padding: 20px;
-}
-
-.pagina-login {
   width: 100%;
   min-height: 75vh;
-  padding: 40px 20px;
+  background-color: #F7F7F7;
+  padding: 30px 20px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -416,16 +408,14 @@ h1, h2, h3 {
 
 .form-login h1 {
   text-align: center;
+  font-size: 32px;
+  color: #2C4D8A;
+  margin: 0 0 15px;
 }
 
-.form-login input {
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
-}
-
-.form-login select {
+.form-login input,
+.form-login select,
+.form-login textarea {
   padding: 12px;
   border: 1px solid #ccc;
   border-radius: 6px;
@@ -434,10 +424,6 @@ h1, h2, h3 {
 }
 
 .form-login textarea {
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
   resize: vertical;
 }
 
@@ -445,7 +431,7 @@ h1, h2, h3 {
   padding: 12px;
   border: none;
   border-radius: 6px;
-  background-color: #F96897;
+  background-color: #D6336C;
   color: white;
   cursor: pointer;
 }
@@ -478,65 +464,54 @@ h1, h2, h3 {
 
 /* 07. ADMIN */
 
+.painel-admin {
+  padding: 30px;
+}
+
+.painel-admin h1 {
+  margin: 15px 0;
+}
+
+.painel-admin .cartao {
+  min-height: 180px;
+  border: 3px solid #203D70;
+}
+
+.painel-admin > button {
+  margin-top: 25px;
+}
+
 .botao-excluir {
- display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 20px;
-  background-color: #8e1e18;
-  color: #FFFFFF;
+  padding: 10px 15px;
+  background-color: #B3261E;
+  color: white;
   border: none;
   border-radius: 8px;
-  font-family: 'Montserrat', sans-serif;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: 0.2s ease;
 }
 
 .botao-excluir:hover {
-  background-color: #8e1e18;
-  color: #FFFFFF;
-  transform: translateY(-2px);
+  background-color: #8E1E18;
 }
 
+.acoes-admin,
 .acoes-secao {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.acoes-secao .botao,
-
-.acoes-secao .botao-excluir {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px 20px;
-  margin: 0;
-  font-size: 16px;
-  font-family: Arial, sans-serif;
-  border: none;
-  border-radius: 6px;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.acoes-secao .botao-excluir {
-  background-color: #b3261e;
-  color: white;
-}
-
-.acoes-admin {
-  display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 15px;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.acoes-admin .botao,
+.acoes-secao .botao {
+  margin: 0;
 }
 
 .preview-imagem {
@@ -789,7 +764,7 @@ h1, h2, h3 {
 
 .portfolio-apresentacao h1 {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(38px, 4vw, 52px);
+  font-size: 38px;
   font-weight: 600;
   line-height: 1.1;
   margin: 0 0 18px;
@@ -929,6 +904,8 @@ h1, h2, h3 {
 /* 10. COMPONENTES */
 
 .botao-voltar {
+  flex: 0 0 auto;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -958,9 +935,6 @@ h1, h2, h3 {
 }
 
 .pagina-sobre > .page-back-row { max-width: 1150px; margin-bottom: 30px; }
-
-.botao-voltar { flex: 0 0 auto; white-space: nowrap; }
-
 
 /* PÁGINAS SESI E SENAI */
 
@@ -1108,6 +1082,8 @@ h1, h2, h3 {
   width: 100%;
   background-color: #FDD5E2;
   padding: 12px 30px;
+  
+  margin-top: auto;
 }
 
 .footer-container {
@@ -1129,6 +1105,12 @@ h1, h2, h3 {
   font-size: 12px;
   color: #513a48;
   margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* 12. RESPONSIVIDADE — telas menores */
@@ -1232,7 +1214,7 @@ h1, h2, h3 {
 
 .detalhes-cabecalho h1 {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(34px, 4vw, 48px);
+  font-size: 36px;
   font-weight: 600;
   line-height: 1.1;
   color: #252525;
@@ -1352,7 +1334,7 @@ h1, h2, h3 {
 
 .registros-cabecalho h1 {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(34px, 4vw, 46px);
+  font-size: 36px;
   font-weight: 600;
   line-height: 1.1;
   color: #252525;
@@ -1552,5 +1534,15 @@ h1, h2, h3 {
   .registro-item h3 {
     font-size: 21px;
   }
+}
+
+.portfolio,
+.painel-admin,
+.form-login,
+.sobre-reflexao,
+.portfolio-card,
+.pagina-detalhes .cartao,
+.registro-bimestre {
+  border: 3px solid #F5B8CD;
 }
 

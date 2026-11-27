@@ -11,7 +11,7 @@ function Admin() {
   }
 
   return (
-    <main className="portfolio">
+    <main className="portfolio painel-admin">
         <div className="page-back-row"><BotaoVoltar destino="/" /></div>
           <div className="admin-cabecalho">
             <h1>Painel Administrativo — MARÉ</h1>
