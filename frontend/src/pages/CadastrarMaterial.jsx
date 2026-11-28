@@ -11,6 +11,11 @@ function CadastrarMaterial() {
   const [url, setUrl] = useState("");
   const [registro_id, setRegistroId] = useState("");
   const [registros, setRegistros] = useState([]);
+  const [secoes, setSecoes] = useState([]);
+  const [origem, setOrigem] = useState("");
+  const [area, setArea] = useState("");
+  const [secao_id, setSecaoId] = useState("");
+  const [bimestre, setBimestre] = useState("");
   const [mensagem, setMensagem] = useState("");
   const [arquivo, setArquivo] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -36,12 +41,67 @@ function CadastrarMaterial() {
   }, []);
 
   useEffect(() => {
+    async function buscarSecoes() {
+      try {
+        const resposta = await fetch(`${API}/secoes`);
+
+        if (!resposta.ok) {
+          throw new Error("Erro ao buscar seções.");
+        }
+
+        const dados = await resposta.json();
+        setSecoes(dados);
+      } catch (erro) {
+        setMensagem(erro.message);
+      }
+    }
+
+    buscarSecoes();
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (preview) {
         URL.revokeObjectURL(preview);
       }
     };
   }, [preview]);
+
+  const areas = [];
+
+  secoes.forEach((secao) => {
+    if (secao.origem === origem) {
+      if (!areas.includes(secao.area_unidade)) {
+        areas.push(secao.area_unidade);
+      }
+    }
+  });
+
+  const secoesFiltradas = secoes.filter(
+    (secao) =>
+      secao.origem === origem &&
+      secao.area_unidade === area
+  );
+
+  const secaoSelecionada = secoes.find(
+    (secao) => secao.id === secao_id
+  );
+
+  let bimestral = false;
+
+  if (secaoSelecionada) {
+    bimestral = secaoSelecionada.periodo === "bimestral";
+  }
+
+  let registrosFiltrados = registros.filter(
+    (registro) => registro.secao_id === secao_id
+  );
+
+  if (bimestral) {
+    registrosFiltrados = registrosFiltrados.filter(
+      (registro) => registro.bimestre === bimestre
+    );
+  }
 
   function selecionarArquivo(e) {
       const selecionado = e.target.files[0];
@@ -187,15 +247,94 @@ function CadastrarMaterial() {
         <form className="form-login" onSubmit={cadastrar}>
           <h1>Cadastrar Material</h1>
 
+          <label>Instituição</label>
+          <select
+            value={origem}
+            onChange={(e) => {
+              setOrigem(e.target.value);
+              setArea("");
+              setSecaoId("");
+              setBimestre("");
+              setRegistroId("");
+            }}
+            required
+          >
+            <option value="">Selecione a instituição</option>
+            <option value="SESI">SESI</option>
+            <option value="SENAI">SENAI</option>
+          </select>
+
+          <label>Área ou unidade curricular</label>
+          <select
+            value={area}
+            onChange={(e) => {
+              setArea(e.target.value);
+              setSecaoId("");
+              setBimestre("");
+              setRegistroId("");
+            }}
+            disabled={!origem}
+            required
+          >
+            <option value="">Selecione a área ou unidade</option>
+
+            {areas.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+
+          <label>Seção</label>
+          <select
+            value={secao_id}
+            onChange={(e) => {
+              setSecaoId(e.target.value);
+              setBimestre("");
+              setRegistroId("");
+            }}
+            disabled={!area}
+            required
+          >
+            <option value="">Selecione uma seção</option>
+
+            {secoesFiltradas.map((secao) => (
+              <option key={secao.id} value={secao.id}>
+                {secao.nome}
+              </option>
+            ))}
+          </select>
+
+          {bimestral && (
+            <>
+              <label>Bimestre</label>
+              <select
+                value={bimestre}
+                onChange={(e) => {
+                  setBimestre(e.target.value);
+                  setRegistroId("");
+                }}
+                required
+              >
+                <option value="">Selecione o bimestre</option>
+                <option value="1º">1º Bimestre</option>
+                <option value="2º">2º Bimestre</option>
+                <option value="3º">3º Bimestre</option>
+                <option value="4º">4º Bimestre</option>
+              </select>
+            </>
+          )}
+
           <label>Registro</label>
           <select
             value={registro_id}
             onChange={(e) => setRegistroId(e.target.value)}
+            disabled={!secao_id || (bimestral && !bimestre)}
             required
           >
             <option value="">Selecione um registro</option>
 
-            {registros.map((registro) => (
+            {registrosFiltrados.map((registro) => (
               <option key={registro.id} value={registro.id}>
                 {registro.titulo}
               </option>

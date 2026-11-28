@@ -12,6 +12,8 @@ function CadastrarRegistro() {
   const [secao_id, setSecaoId] = useState("");
   const [secoes, setSecoes] = useState([]);
   const [mensagem, setMensagem] = useState("");
+  const [origem, setOrigem] = useState("");
+  const [area, setArea] = useState("");
 
   useEffect(() => {
     async function buscarSecoes() {
@@ -32,6 +34,22 @@ function CadastrarRegistro() {
 
     buscarSecoes();
   }, []);
+
+  const areas = [];
+
+  secoes.forEach((secao) => {
+    if (secao.origem === origem) {
+      if (!areas.includes(secao.area_unidade)) {
+        areas.push(secao.area_unidade);
+      }
+    }
+  });
+
+  const secoesFiltradas = secoes.filter(
+    (secao) =>
+      secao.origem === origem &&
+      secao.area_unidade === area
+  );
 
   const secaoSelecionada = secoes.find(
     (secao) => secao.id === secao_id
@@ -110,6 +128,42 @@ function CadastrarRegistro() {
           rows="5"
         />
 
+        <label>Instituição</label>
+        <select
+          value={origem}
+          onChange={(e) => {
+            setOrigem(e.target.value);
+            setArea("");
+            setSecaoId("");
+            setBimestre("");
+          }}
+          required
+        >
+          <option value="">Selecione a instituição</option>
+          <option value="SESI">SESI</option>
+          <option value="SENAI">SENAI</option>
+        </select>
+
+        <label>Área ou unidade curricular</label>
+        <select
+          value={area}
+          onChange={(e) => {
+            setArea(e.target.value);
+            setSecaoId("");
+            setBimestre("");
+          }}
+          disabled={!origem}
+          required
+        >
+          <option value="">Selecione a área ou unidade</option>
+
+          {areas.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+
         <label>Seção</label>
         <select
           value={secao_id}
@@ -117,13 +171,14 @@ function CadastrarRegistro() {
             setSecaoId(e.target.value);
             setBimestre("");
           }}
+          disabled={!area}
           required
         >
           <option value="">Selecione uma seção</option>
 
-          {secoes.map((secao) => (
+          {secoesFiltradas.map((secao) => (
             <option key={secao.id} value={secao.id}>
-              {secao.origem} - {secao.area_unidade} - {secao.nome}
+              {secao.nome}
             </option>
           ))}
         </select>

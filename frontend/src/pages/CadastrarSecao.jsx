@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BotaoVoltar from "../components/BotaoVoltar";
 
@@ -10,6 +10,37 @@ function CadastrarSecao() {
   const [area_unidade, setAreaUnidade] = useState("");
   const [periodo, setPeriodo] = useState("anual");
   const [mensagem, setMensagem] = useState("");
+  const [secoes, setSecoes] = useState([]);
+  const [novaArea, setNovaArea] = useState("");
+
+  useEffect(() => {
+    async function buscarSecoes() {
+      try {
+        const resposta = await fetch("http://localhost:3333/secoes");
+
+        if (!resposta.ok) {
+          throw new Error("Erro ao buscar seções.");
+        }
+
+        const dados = await resposta.json();
+        setSecoes(dados);
+      } catch (erro) {
+        setMensagem(erro.message);
+      }
+    }
+
+    buscarSecoes();
+  }, []);
+
+  const areas = [];
+
+  secoes.forEach((secao) => {
+    if (secao.origem === origem) {
+      if (!areas.includes(secao.area_unidade)) {
+        areas.push(secao.area_unidade);
+      }
+    }
+  });
 
   async function cadastrar(e) {
     e.preventDefault();
@@ -18,6 +49,17 @@ function CadastrarSecao() {
 
     if (!token) {
       navigate("/login");
+      return;
+    }
+
+    let areaFinal = area_unidade;
+
+    if (area_unidade === "nova") {
+      areaFinal = novaArea.trim();
+    }
+
+    if (!areaFinal) {
+      setMensagem("Informe uma área ou unidade curricular.");
       return;
     }
 
@@ -31,7 +73,7 @@ function CadastrarSecao() {
         body: JSON.stringify({
           nome,
           origem,
-          area_unidade,
+          area_unidade: areaFinal,
           periodo
         })
       });
@@ -43,8 +85,10 @@ function CadastrarSecao() {
       }
 
       setMensagem("Seção cadastrada com sucesso!");
+      setSecoes([...secoes, dados]);
       setNome("");
-      setAreaUnidade("");
+      setAreaUnidade(areaFinal);
+      setNovaArea("");
 
     } catch (erro) {
       setMensagem(erro.message);
@@ -68,18 +112,48 @@ function CadastrarSecao() {
           <label>Origem</label>
           <select
             value={origem}
-            onChange={(e) => setOrigem(e.target.value)}
+            onChange={(e) => {
+              setOrigem(e.target.value);
+              setAreaUnidade("");
+              setNovaArea("");
+            }}
           >
             <option value="SESI">SESI</option>
             <option value="SENAI">SENAI</option>
           </select>
 
           <label>Área ou unidade curricular</label>
-          <input
+          <select
             value={area_unidade}
-            onChange={(e) => setAreaUnidade(e.target.value)}
+            onChange={(e) => {
+              setAreaUnidade(e.target.value);
+              setNovaArea("");
+            }}
             required
-          />
+          >
+            <option value="">Selecione uma área ou unidade</option>
+
+            {areas.map((area) => (
+              <option key={area} value={area}>
+                {area}
+              </option>
+            ))}
+
+            <option value="nova">
+              + Criar nova área ou unidade
+            </option>
+          </select>
+
+          {area_unidade === "nova" && (
+            <>
+              <label>Nome da nova área ou unidade</label>
+              <input
+                value={novaArea}
+                onChange={(e) => setNovaArea(e.target.value)}
+                required
+              />
+            </>
+          )}
 
           <label>Período</label>
           <select

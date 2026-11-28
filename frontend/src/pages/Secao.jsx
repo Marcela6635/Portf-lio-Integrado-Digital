@@ -14,7 +14,11 @@ import {
   Network,
   Server,
   Braces,
-  Users
+  Users,
+  ClipboardList,
+  Brain,
+  GraduationCap,
+  ListChecks
 } from "lucide-react";
 
 function Secao({ origem }) {
@@ -86,6 +90,11 @@ function Secao({ origem }) {
 
     if (texto.includes("fundamentos")) return <BookOpen />;
     if (texto.includes("participação")) return <Users />;
+    if (texto.includes("projetos")) return <ClipboardList />;
+    if (texto.includes("reflexão")) return <Brain />;
+    if (texto.includes("conexões")) return <Network />;
+    if (texto.includes("aprendizados")) return <GraduationCap />;
+    if (texto.includes("autoavaliação")) return <ListChecks />;
 
     return <FolderOpen />;
   }

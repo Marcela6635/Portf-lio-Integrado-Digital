@@ -173,7 +173,7 @@ function Registros() {
           </div>
         ) : (
           <section className="registros-anuais">
-            <h2>Registros da unidade</h2>
+            <h2>Registros</h2>
             {mostrarRegistros(registros)}
           </section>
         )}
