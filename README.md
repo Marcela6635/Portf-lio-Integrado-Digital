@@ -2,7 +2,7 @@
 
 ## Sobre o projeto
 
-O MARÉ é um portfólio digital desenvolvido com o objetivo de reunir e apresentar os trabalhos, projetos, atividades e aprendizados adquiridos ao longo do Ensino Médio no SESI e do curso Técnico em Informática no SENAI.
+O MARÉ é um portfólio digital desenvolvido com o objetivo de reunir e apresentar os trabalhos, projetos, atividades e aprendizados adquiridos ao longo do Terceiro Ano do Ensino Médio no Sesi e do curso Técnico em Informática no Senai.
 
 A aplicação possui uma área pública para visualização dos conteúdos e uma área administrativa para gerenciamento do portfólio.
 
@@ -44,7 +44,7 @@ A aplicação possui uma área pública para visualização dos conteúdos e uma
 
 ## Funcionalidades
 
-- Visualização dos conteúdos do SESI e SENAI.
+- Visualização dos conteúdos do Sesi e Senai.
 - Organização por áreas do conhecimento e unidades curriculares.
 - Organização dos registros por bimestre ou período anual.
 - Exibição de projetos em destaque.
